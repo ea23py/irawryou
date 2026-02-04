@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for wowi!</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contents {
+            display: grid;
+            grid-template-columns: repeat(2, auto);
+            gap: 24px;
+            justify-items: center;
+            align-items: center;
+        }
+
+        /* First image: biggest, full row */
+        .contents img:first-child {
+            grid-column: 1 / -1;
+            width: 600px;
+        }
+
+        /* Second image: smaller */
+        .contents img:nth-child(2) {
+            width: 180px;
+        }
+
+        /* Third image: a bit bigger than second */
+        .contents img:nth-child(3) {
+            width: 220px;
+        }
+
+        img {
+            height: auto;
+        }
+
+        /* Hover animations for buttons */
+        #yesBtn, #noBtn {
+            transition: transform 0.25s ease;
+            cursor: pointer;
+        }
+
+        #yesBtn:hover, #noBtn:hover {
+            transform: translateY(-12px);
+        }
+
+        /* Hidden class for the final image */
+        .hidden {
+            display: none;
+        }
+
+        /* Styling for the final celebration image */
+        #celebrationImg {
+            width: 600px;
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contents" id="mainContainer">
+        <img src="https://media.discordapp.net/attachments/1088070302279409776/1468602525300166676/be_my_valentine_.png?ex=69849e2f&is=69834caf&hm=e5f9ab0036f08db70c0c761b74e233072cfc882bf6605502d49ab0bad4f68d40&=&format=webp&quality=lossless&width=807&height=807" id="questionImg">
+        
+        <img id="yesBtn" src="https://media.discordapp.net/attachments/1088070302279409776/1468603219910594661/yes.png?ex=69849ed4&is=69834d54&hm=c94f54f5d701173ff79db896e882ff28a067ea8abbb035f5a54461739cbdd788&=&format=webp&quality=lossless">
+        
+        <img id="noBtn" src="https://media.discordapp.net/attachments/1088070302279409776/1468603219625246915/no.png?ex=69849ed4&is=69834d54&hm=a0901ec9c61b243d197c37682769fff418c8b82b01a4567063f1e304d8b685a2&=&format=webp&quality=lossless">
+
+        <img id="celebrationImg" class="hidden" src="https://media.discordapp.net/attachments/1088070302279409776/1468607167438393546/Untitled_Artwork.png?ex=6984a282&is=69835102&hm=d8e412c9fd2e7489c06fb9cd7a0a6faf74868c40f38b5563bdf7ea75847ca8f1&=&format=webp&quality=lossless&width=856&height=856">
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionImg = document.getElementById('questionImg');
+        const celebrationImg = document.getElementById('celebrationImg');
+
+        yesBtn.addEventListener('click', () => {
+            // Hide the question and buttons
+            questionImg.classList.add('hidden');
+            yesBtn.classList.add('hidden');
+            noBtn.classList.add('hidden');
+
+            // Show the celebration image
+            celebrationImg.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
